@@ -1,0 +1,6 @@
+Welcome to LED Codebreaker! Somewhere in the lights there is a hidden code.
+Type a guess and listen. A bell is a digit in its place. A low beat is a
+digit that belongs somewhere else. Test your ideas, and let logic do the
+rest.
+
+Ten attempts. One code. Can you open it?

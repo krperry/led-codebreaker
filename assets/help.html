@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Codebreaker help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Codebreaker help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-codes">Kinds of codes</a></li>
+<li><a href="#two-players">Two players</a></li>
+<li><a href="#go-on-another-day">Go on another day</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Codebreaker by ear</a></li>
+</ul>
+</nav>
+<p>A game of codes and logic in the style of the LED handhelds of the late 1970s. The computer hides a code of digits. You type a guess, and hear and see how many digits are exact and how many are in the wrong place. Find the code before your attempts run out.</p>
+<p>You can play it entirely by ear. Sighted players get every guess and clue in lights. Both play the same game by the same rules, and nothing hurries you unless you choose a timer. Two people can also make codes for each other.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-codebreaker/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Choose Beginner code: four digits from 0 to 7, all different.</li>
+<li>Type four digits and press Enter.</li>
+<li>You are told two counts. <strong>Exact</strong> digits are right and in their place. <strong>Misplaced</strong> digits are in the code, but in another place.</li>
+<li>Use the clues to choose the next guess. You have ten attempts.</li></ol>
+<p>An example: the code is 0 1 2 3 and you guess 0 2 4 5. The 0 is exact. The 2 is misplaced. The clue is "1 exact, 1 misplaced". You are not told which digits are meant.</p>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">0 to 7</th><td>Type a digit. The number pad works too.</td></tr>
+<tr><th scope="row">Enter</th><td>Hand in the guess. Before and after a code: go on.</td></tr>
+<tr><th scope="row">Backspace</th><td>Take back the last digit. If nothing is typed: the last message again.</td></tr>
+<tr><th scope="row">Space bar</th><td>Read what you have typed</td></tr>
+<tr><th scope="row">Up and Down Arrow</th><td>Go through your guesses and their clues</td></tr>
+<tr><th scope="row">Home and End</th><td>The first and the last guess</td></tr>
+<tr><th scope="row">A</th><td>All the guesses and clues</td></tr>
+<tr><th scope="row">S</th><td>Attempt, what you have typed, hints and time</td></tr>
+<tr><th scope="row">C</th><td>The rules of this code</td></tr>
+<tr><th scope="row">H</th><td>A hint, which costs points</td></tr>
+<tr><th scope="row">F</th><td>In the guided code and the code with help: can this guess be right?</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
+<p>The question keys never change the game.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>Each digit of the code answers for one digit of your guess only. If the code has one 3 and you guess two, only one of them counts. An exact digit counts before a misplaced one.</li>
+<li>A guess must have the right number of digits. If the code has no digit twice, a guess may not either. You cannot make the same guess twice. If you try, the game says why, and it costs no attempt.</li>
+<li>The code is told only when it is solved, when the attempts or the time run out, or when you give up. To give up, press Escape and choose Give up and hear the code.</li>
+<li><strong>Points:</strong> 10 for the attempt that solves the code, and 10 more for each attempt that is left. So a beginner code found with the third guess gives 80.</li>
+<li><strong>Hints:</strong> each tells one digit that is not in the code. When there are no more of those, it tells digits that are in it, but never the last one and never a place. Each hint takes 15 points away. A solved code is always worth at least 5.</li></ul>
+<h2 id="kinds-of-codes">Kinds of codes</h2>
+<ul><li><strong>Beginner code:</strong> four different digits, ten attempts, no timer.</li>
+<li><strong>Expert code:</strong> five digits, and any of them may be there more than once.</li>
+<li><strong>Timed challenge:</strong> like the beginner code, in five minutes.</li>
+<li><strong>Daily code:</strong> four digits that may repeat, chosen by the date on this computer. It is the same for everyone on that day and needs no network.</li>
+<li><strong>Two players:</strong> see below.</li>
+<li><strong>Custom code:</strong> four to six digits, repeated digits or not, 6 to 15 attempts, a timer of 3, 5 or 10 minutes, hints or not.</li>
+<li><strong>Practice:</strong> Read the clues, a guided code of three digits, and a code with help.</li></ul>
+<p>The timer waits up to 15 seconds after each clue, or until you type, so hearing a clue takes nobody's time. It stops in menus.</p>
+<h2 id="two-players">Two players</h2>
+<p>Player 1 makes a code and player 2 breaks it. Then they change places. The one with more points wins. The codes follow the settings under Custom code.</p>
+<p>While a code is made, the game shows only dots and says only how many digits are typed. All digits sound the same. The code is typed twice, so that a slip does not spoil the game.</p>
+<p>Your screen reader may speak each key by itself, and the game cannot stop that. Before you make a code, turn its key echo off, or wear headphones. In JAWS and NVDA, Insert+2 changes it.</p>
+<h2 id="go-on-another-day">Go on another day</h2>
+<p>The game is kept after every guess. Leave it whenever you like. The main menu then starts with Go on with the saved game. There is room for one game. If you start a new one, you are asked first. Practice does not touch the saved game.</p>
+<p>The saved code is written so that you do not read it by accident, but it is not protected against somebody who really wants to know.</p>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Codebreaker</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. All sounds come from the middle, so one ear or one speaker is enough.</li>
+<li>Say each typed digit: turn it off if your screen reader speaks keys itself.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Codebreaker by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Read the clues. The code is open. You say what the clue would be, and the game explains it.</li>
+<li>Then choose Guided code: three digits from 0 to 5. After each guess you hear how many codes are still possible.</li>
+<li>Type your next guess, but before Enter press F. It tells whether that guess can be right, and if not, which clue speaks against it.</li>
+<li>Then play a Beginner code.</li></ol>
+<h3 id="hearing-a-clue">Hearing a clue</h3>
+<p>First come bells, one for each exact digit. Then a click. Then low, hollow beats, one for each misplaced digit. Then the words.</p>
+<ul><li>Bell, click: 1 exact, 0 misplaced.</li>
+<li>Click, beat, beat: 0 exact, 2 misplaced.</li>
+<li>Bell, bell, click, beat: 2 exact, 1 misplaced.</li>
+<li>A long falling tone: none of your digits is in the code. That is a good clue!</li></ul>
+<p>The order of the bells and beats says nothing about the order of the digits.</p>
+<p>If you want the words only, set the clue volume to off. The words then come at once.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th></tr></thead><tbody><tr><th scope="row">Exact digits</th><td>Bells, before the click</td></tr>
+<tr><th scope="row">Misplaced digits</th><td>Low hollow beats, after the click</td></tr>
+<tr><th scope="row">None is in the code</th><td>A long falling tone</td></tr>
+<tr><th scope="row">A digit is typed</th><td>A small click, the same for all digits</td></tr>
+<tr><th scope="row">A digit is taken away</th><td>A short slide down</td></tr>
+<tr><th scope="row">That key does nothing now</th><td>A low thump</td></tr>
+<tr><th scope="row">This cannot be a guess</th><td>Three soft notes, the last one lower</td></tr>
+<tr><th scope="row">A code is ready</th><td>Clicks and turns, like the dial of a lock</td></tr>
+<tr><th scope="row">A hint</th><td>Three quick bells</td></tr>
+<tr><th scope="row">The last attempt</th><td>Three quick high notes</td></tr>
+<tr><th scope="row">The code is solved</th><td>A lock opens, and four rising notes</td></tr>
+<tr><th scope="row">The code was not found</th><td>Three falling notes</td></tr>
+<tr><th scope="row">The time runs out soon</th><td>Two high bells, at 60, 30, 10, and 5 to 1 seconds</td></tr>
+<tr><th scope="row">The time is up</th><td>A fast row of buzzes</td></tr></tbody></table>
+<h3 id="keeping-all-clues-in-mind">Keeping all clues in mind</h3>
+<p>You do not have to remember anything. Up Arrow reads the newest guess with its clue, and then older ones. What you have typed stays while you look. A reads all of them in a row.</p>
+<p>Before you press Enter, go through your guesses and ask of each: if my new guess were the code, would this clue be right? If one of them says no, the guess cannot be right.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Halves.</strong> Start with 0 1 2 3. The sum of the two counts tells how many digits come from the first half. The rest are from 4 5 6 7.</li>
+<li><strong>One change.</strong> Change one digit and compare the sums. If the sum went down, the digit you took out was in the code.</li>
+<li><strong>Turn around.</strong> Swap two digits. The sum stays, and the bells tell you about their places.</li>
+<li><strong>Doubles.</strong> In an expert code, guess 0 0 1 1 1. The counts tell how many of each there are at most.</li></ol>
+<h3 id="one-ear-or-one-speaker">One ear or one speaker</h3>
+<p>All sounds come from the middle, so mono and stereo are the same here. Nothing depends on a side.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-codebreaker/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
