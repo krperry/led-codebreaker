@@ -60,7 +60,7 @@ def spelled(text):
 
 class App(Shell):
     NAME = "LED Codebreaker"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "clue": "Clue volume",
         "clock": "Clock volume", "lock": "Lock volume"}
@@ -121,19 +121,26 @@ class App(Shell):
     def saved_game(self):
         data = shell.load(self.save_path)
         game = Game.from_save(data) if data else None
+        if game and not self.worth_keeping(game):
+            return None
         return (game, str(data.get("title", "")),
                 str(data.get("record", ""))) if game else None
+
+    @staticmethod
+    def worth_keeping(game):
+        """A game without a guess, a hint or a friend's code is not."""
+        return bool(game.tries or game.told or game.rules.players == 2)
 
     def keep_game(self):
         """Called after every change, so that nothing gets lost."""
         g = self.game
         if not isinstance(g, Game) or g.rules.helped:
             return
-        if g.state in (READY, PLAY):
+        if g.state in (READY, PLAY) and self.worth_keeping(g):
             shell.save(self.save_path, {
                 **g.to_save(), "title": self.title_now,
                 "record": self.record})
-        else:
+        elif g.state not in (READY, PLAY):
             self.save_path.unlink(missing_ok=True)
 
     def list_saved(self):

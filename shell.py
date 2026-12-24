@@ -8,6 +8,7 @@ import math
 import os
 import random
 import sys
+import tempfile
 import time
 import webbrowser
 from pathlib import Path
@@ -863,7 +864,12 @@ def self_test(app_class: type[Shell], path: str) -> bool:
             lines.append(f"FAILED {name}: {error!r}")
 
     def check_app():
-        app = app_class(speak=lambda text, interrupt=True: None)
+        with tempfile.TemporaryDirectory() as folder:
+            return check_game(type("Trial", (app_class,), {
+                "FOLDER": Path(folder)}))
+
+    def check_game(trial):               # away from the player's own files
+        app = trial(speak=lambda text, interrupt=True: None)
         app.draw()
         app.try_out()
         app.draw()

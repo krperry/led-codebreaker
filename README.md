@@ -109,9 +109,10 @@ JAWS and NVDA, Insert+2 changes it.
 
 ## Go on another day
 
-The game is kept after every guess. Leave it whenever you like. The main menu
-then starts with Go on with the saved game. There is room for one game. If you
-start a new one, you are asked first. Practice does not touch the saved game.
+The game is kept after every guess and hint. Leave it whenever you like. The
+main menu then starts with Go on with the saved game. There is room for one
+game. If you start a new one, you are asked first. Practice does not touch the
+saved game.
 
 The saved code is written so that you do not read it by accident, but it is
 not protected against somebody who really wants to know.

@@ -3,6 +3,13 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.0.1, 24 December 2026
+
+- The main menu no longer offers a saved game that nobody has played. A game
+  is saved from the first guess or hint on.
+- The check that runs when the installer is built leaves the player's own
+  files alone.
+
 ## 1.0.0, 24 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested

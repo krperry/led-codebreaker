@@ -170,6 +170,17 @@ def test_a_game_goes_on_another_day(app, tmp_path):
     assert main.SAVED not in again.page_items()
 
 
+def test_a_game_without_a_guess_is_not_a_saved_game(app):
+    begin(app)
+    write(app, "01", enter=False)
+    app.leave_game()
+    assert main.SAVED not in app.page_items() and not app.saved_game()
+    shell_save = {**main.Game(Rules(), 1).to_save(), "title": ""}
+    main.shell.save(app.save_path, shell_save)       # as 1.0.0 left it
+    app.show_page("Main menu")
+    assert main.SAVED not in app.page_items()
+
+
 def test_a_new_game_asks_before_the_saved_one_is_lost(app):
     begin(app)
     write(app, "4567")
@@ -295,7 +306,6 @@ def test_the_time_is_up(app):
 def test_the_daily_code_is_the_same_for_all(app):
     app.actions()["Daily code"]()
     code = app.game.code
-    app.save_path.unlink()
     app.actions()["Daily code"]()
     assert app.game.code == code
 

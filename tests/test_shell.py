@@ -358,6 +358,15 @@ def test_the_documents_name_every_key_and_link_to_real_files():
             assert (ROOT / link).exists(), (file.name, link)
 
 
+def test_the_self_test_leaves_the_players_files_alone(tmp_path,
+                                                      monkeypatch):
+    mine = tmp_path / "mine"
+    mine.mkdir()
+    monkeypatch.setattr(main.App, "FOLDER", mine)
+    shell.self_test(main.App, str(tmp_path / "report.txt"))
+    assert not list(mine.iterdir())
+
+
 def test_self_test_report(tmp_path, monkeypatch):
     monkeypatch.setattr(main.App, "FOLDER", tmp_path)
     report = tmp_path / "report.txt"
