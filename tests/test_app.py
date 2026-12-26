@@ -185,7 +185,8 @@ def test_a_new_game_asks_before_the_saved_one_is_lost(app):
     begin(app)
     write(app, "4567")
     app.leave_game()
-    app.chosen[main.KIND] = "new, expert code"
+    app.set_option("Game type", main.EXTENDED)
+    app.set_option("Extended game", "Expert code")
     menu(app, "Play")
     assert "lose the saved one" in app.spoken[-1]
     menu(app, "No")
@@ -315,7 +316,7 @@ def test_custom_codes(app):
     app.chosen.update({"Digits in the code": "6", "Repeated digits": "on",
                        "Attempts": "15", "Timer": "3 minutes",
                        "Hints": "off"})
-    app.actions()["Start the custom code"]()
+    app.actions()["Custom code"]()
     assert app.game.rules == Rules(6, True, 15, 3, False)
     press(app, pygame.K_RETURN, pygame.K_h)
     assert app.spoken[-1] == "Hints are turned off for this code."

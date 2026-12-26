@@ -15,14 +15,14 @@ other, and playing by ear is not an easier game.
    that one may be there twice.
 5. Then move the digits until all three are sinks.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, open Practice for the new kinds of game, then Read the clues.
-   The code is open. You say what the clue would be, and the game explains it.
+1. In Options, open Practice, then Read the clues. The code is open. You say
+   what the clue would be, and the game explains it.
 2. Then choose Guided code: three digits from 0 to 5. After each guess you
    hear how many codes are still possible.
 3. Type your next guess, but before Enter press F. It tells whether that guess

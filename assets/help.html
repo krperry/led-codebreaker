@@ -24,11 +24,12 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-codes">The new kinds of codes</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#two-players">Two players</a></li>
 <li><a href="#go-on-another-day">Go on another day</a></li>
 <li><a href="#settings">Settings</a></li>
@@ -38,7 +39,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Mattel's Mind Boggler of 1978, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a display made of lights. Both play the same game by the same rules.</p>
 <p>The computer hides a code of 3, 4 or 5 digits. Find it with as few guesses as you can.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-codebreaker/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -64,20 +65,27 @@ li { margin: .4rem 0; }
 <tr><th scope="row">R</th><td>Reveal the code</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Digits of the original:</strong> 3, 4 or 5</li></ul>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Digits of the original:</strong> 3, 4 or 5</li></ul>
 <p>Your fewest guesses are kept for each length.</p>
 <p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and the game is silent, as the handheld was.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
-<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game. Their practice is in Options, under Practice.</p>
 <ol><li>Choose Beginner code: four digits from 0 to 7, all different.</li>
 <li>Type four digits and press Enter.</li>
 <li>You are told two counts. <strong>Exact</strong> digits are right and in their place. <strong>Misplaced</strong> digits are in the code, but in another place.</li>
 <li>Use the clues to choose the next guess. You have ten attempts.</li></ol>
 <p>An example: the code is 0 1 2 3 and you guess 0 2 4 5. The 0 is exact. The 2 is misplaced. The clue is "1 exact, 1 misplaced". You are not told which digits are meant.</p>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">0 to 7</th><td>Type a digit. The number pad works too.</td></tr>
 <tr><th scope="row">Enter</th><td>Hand in the guess. Before and after a code: go on.</td></tr>
 <tr><th scope="row">Backspace</th><td>Take back the last digit. If nothing is typed: the last message again.</td></tr>
@@ -92,13 +100,13 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li>Each digit of the code answers for one digit of your guess only. If the code has one 3 and you guess two, only one of them counts. An exact digit counts before a misplaced one.</li>
 <li>A guess must have the right number of digits. If the code has no digit twice, a guess may not either. You cannot make the same guess twice. If you try, the game says why, and it costs no attempt.</li>
 <li>The code is told only when it is solved, when the attempts or the time run out, or when you give up. To give up, press Escape and choose Give up and hear the code.</li>
 <li><strong>Points:</strong> 10 for the attempt that solves the code, and 10 more for each attempt that is left. So a beginner code found with the third guess gives 80.</li>
 <li><strong>Hints:</strong> each tells one digit that is not in the code. When there are no more of those, it tells digits that are in it, but never the last one and never a place. Each hint takes 15 points away. A solved code is always worth at least 5.</li></ul>
-<h2 id="the-new-kinds-of-codes">The new kinds of codes</h2>
+<h2 id="the-extended-games">The extended games</h2>
 <ul><li><strong>Beginner code:</strong> four different digits, ten attempts, no timer.</li>
 <li><strong>Expert code:</strong> five digits, and any of them may be there more than once.</li>
 <li><strong>Timed challenge:</strong> like the beginner code, in five minutes.</li>
@@ -136,9 +144,9 @@ li { margin: .4rem 0; }
 <li>Then the counts are spoken. Up Arrow reads them again at any time.</li>
 <li>Try 3 4 5, and so on, until you know which digits are in the code. Remember that one may be there twice.</li>
 <li>Then move the digits until all three are sinks.</li></ol>
-<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
-<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
-<ol><li>In Options, open Practice for the new kinds of game, then Read the clues. The code is open. You say what the clue would be, and the game explains it.</li>
+<p>F1 tells you what to do at any time. The rest of this page is about the extended games. Their practice is in Options, under Practice, when Game type is extended.</p>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>In Options, open Practice, then Read the clues. The code is open. You say what the clue would be, and the game explains it.</li>
 <li>Then choose Guided code: three digits from 0 to 5. After each guess you hear how many codes are still possible.</li>
 <li>Type your next guess, but before Enter press F. It tells whether that guess can be right, and if not, which clue speaks against it.</li>
 <li>Then play a Beginner code.</li></ol>

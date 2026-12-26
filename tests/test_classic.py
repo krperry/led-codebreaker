@@ -7,7 +7,7 @@ import handheld
 import main
 import shell
 from classic import LIVE, OVER, READY, Original, Rules, compare
-from original import KIND
+from gamemenu import TYPE
 
 
 @pytest.mark.parametrize("code, guess, hits, sinks", (
@@ -100,13 +100,13 @@ def press(app, text, enter=True):
         run_for(app, 4)
 
 
-def test_play_starts_the_original_unless_another_kind_is_chosen(tmp_path):
+def test_play_starts_the_original_unless_extended_is_chosen(tmp_path):
     app = make_app(tmp_path)
     app.welcoming = False
     app.key(pygame.K_RETURN)
     assert app.original and app.game.rules == Rules()
     app.leave_game()
-    app.chosen[KIND] = list(main.App.KINDS)[1]
+    app.chosen[TYPE] = main.EXTENDED
     app.actions()["Play"]()
     assert app.original is None and app.HINT == main.App.HINT
 

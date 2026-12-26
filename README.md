@@ -7,8 +7,8 @@ Both play the same game by the same rules.
 The computer hides a code of 3, 4 or 5 digits. Find it with as few guesses as
 you can.
 
-Play starts the original. Everything that is different from it is a choice in
-Options, such as newer kinds of game.
+Play starts the original. To play the newer games, set Game type in the main
+menu to extended.
 
 ## Start
 
@@ -66,9 +66,22 @@ code. S tells the guesses and what you have typed.
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
-## Options
+## Choose a game
 
-- **Kind of game:** the original, or one of the newer kinds below
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original is the game of the
+   handheld. Extended has the newer games.
+3. **Extended game** chooses one of the newer games. This line is there only
+   when Game type is extended.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## Options of the original
+
 - **Digits of the original:** 3, 4 or 5
 
 Your fewest guesses are kept for each length.
@@ -80,10 +93,10 @@ handheld was.
 [RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
 known.
 
-## How to play the new kinds
+## How to play the extended games
 
-Choose one in Options, under Kind of game. Their practice is there too, under
-Practice for the new kinds of game.
+Set Game type to extended, and choose one under Extended game. Their practice
+is in Options, under Practice.
 
 1. Choose Beginner code: four digits from 0 to 7, all different.
 2. Type four digits and press Enter.
@@ -95,7 +108,7 @@ An example: the code is 0 1 2 3 and you guess 0 2 4 5. The 0 is exact. The 2
 is misplaced. The clue is "1 exact, 1 misplaced". You are not told which
 digits are meant.
 
-## Keys of the new kinds
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -115,7 +128,7 @@ digits are meant.
 
 The question keys never change the game.
 
-## Rules of the new kinds
+## Rules of the extended games
 
 - Each digit of the code answers for one digit of your guess only. If the code
   has one 3 and you guess two, only one of them counts. An exact digit counts
@@ -134,7 +147,7 @@ The question keys never change the game.
   never a place. Each hint takes 15 points away. A solved code is always worth
   at least 5.
 
-## The new kinds of codes
+## The extended games
 
 - **Beginner code:** four different digits, ten attempts, no timer.
 - **Expert code:** five digits, and any of them may be there more than once.
@@ -243,10 +256,11 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the original, with no sound, picture or keys
 - `handheld.py`: the keys, words and sounds of the original
-- `original.py`: starts the original or a newer kind of game
-- `game.py`: the rules of the new kinds of game
+- `original.py`: starts the original or an extended game
+- `game.py`: the rules of the extended games
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

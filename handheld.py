@@ -32,7 +32,7 @@ HELP = [
     "for it.",
     "Backspace takes back a digit, Delete takes back all of them, and R "
     "reveals the code. S tells the guesses and what you have typed.",
-    "Options changes the number of digits: 3, 4 or 5. Kind of game has the "
+    "Options changes the number of digits: 3, 4 or 5. Game type has the "
     f"newer codes. The handheld made no sounds, so {INDICATORS}, in Settings, "
     "turns all sounds and speech off.",
 ]

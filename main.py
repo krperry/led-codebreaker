@@ -8,8 +8,9 @@ import handheld
 import shell
 from game import (EXAMPLES, HINT_COST, NEXT, OVER, PLAY, READY, SECRET,
                   Examples, Game, Rules, clue)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import OriginalFirst, lessons, newer, or_original
 from picture import Board
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -63,7 +64,7 @@ def spelled(text):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Codebreaker"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "clue": "Clue volume",
         "clock": "Clock volume", "lock": "Lock volume"}
@@ -71,16 +72,17 @@ class App(OriginalFirst, Shell):
     VOLUME_LINES = ("Typing volume", "Clue volume", "Clock volume",
                     "Lock volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, beginner code": "Beginner code",
-             "new, expert code": "Expert code",
-             "new, timed challenge": "Timed challenge",
-             "new, daily code": "Daily code",
-             "new, two players": "Two players",
-             "new, custom code": "Start the custom code"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Beginner code", "Expert code", "Timed challenge",
+                   "Daily code", "Two players", "Custom code")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*handheld.OPTIONS],
+        EXTENDED: ["Digits in the code", "Repeated digits", "Attempts",
+                   "Timer", "Hints", DRILLS]}
     AGAIN = ("Start again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL),
+        **choices(GAMES),
         **handheld.OPTIONS,
         "Digits in the code": (("4", "5", "6"), "4"),
         "Repeated digits": (ON_OFF, "off"),
@@ -93,23 +95,18 @@ class App(OriginalFirst, Shell):
         "Clock volume": (VOLUMES, "60"),
         "Lock volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Digits in the code", "Repeated digits", "Attempts", "Timer",
-            "Hints"],
         DRILLS: [
             "Read the clues", "Guided code", "Code with help",
             "Practice guide"],
         "Settings": ["Say each typed digit"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start again",
                       "Give up and hear the code", "Settings", "Help",
                       "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
                   "Electronics Mind Boggler of 1978, made again from its "
@@ -131,7 +128,6 @@ class App(OriginalFirst, Shell):
         self.record = ""
         self.restart = (Rules(), "", "", None)
         super().__init__(panel=Board, **more)
-        self.list_saved()
 
     # ---- the saved game --------------------------------------------------
     @property
@@ -163,16 +159,13 @@ class App(OriginalFirst, Shell):
         elif g.state not in (READY, PLAY):
             self.save_path.unlink(missing_ok=True)
 
-    def list_saved(self):
+    def main_lines(self):
         """The main menu has a line for the saved game if there is one."""
-        lines = [line for line in self.pages["Main menu"] if line != SAVED]
-        if self.saved_game():
-            lines.insert(0, SAVED)
-        self.pages["Main menu"] = lines
+        return [SAVED] * bool(self.saved_game()) + super().main_lines()
 
     def show_page(self, page, line=None):
         if page == "Main menu":
-            self.list_saved()
+            self.match_menus()
         super().show_page(page, line)
 
     @newer
@@ -218,7 +211,7 @@ class App(OriginalFirst, Shell):
                 Rules(custom.length, custom.repeats, custom.attempts,
                       custom.minutes, custom.hints, players=2),
                 "Two players. "),
-            "Start the custom code": new(custom, "Custom code. "),
+            "Custom code": new(custom, "Custom code. "),
             "Read the clues": self.start_examples,
             "Guided code": lambda: self.start(
                 Rules(3, attempts=12, pool=6, helped=True), "Guided code. "),
