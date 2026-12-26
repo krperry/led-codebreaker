@@ -185,11 +185,12 @@ def test_a_new_game_asks_before_the_saved_one_is_lost(app):
     begin(app)
     write(app, "4567")
     app.leave_game()
-    menu(app, "Expert code")
+    app.chosen[main.KIND] = "new, expert code"
+    menu(app, "Play")
     assert "lose the saved one" in app.spoken[-1]
     menu(app, "No")
     assert app.page == "Main menu" and app.saved_game()
-    menu(app, "Expert code")
+    menu(app, "Play")
     menu(app, "Yes")
     assert app.page == "game" and app.game.rules.length == 5
 

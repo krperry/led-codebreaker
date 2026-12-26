@@ -3,6 +3,17 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0, 25 December 2026
+
+- The game now plays like Mattel's Mind Boggler of 1978: 3, 4 or 5 digits from
+  0 to 9, hits and sinks, no limit of guesses, and a code of your own for
+  another player.
+- The sounds and speech for blind players are on. Turn them off in Settings,
+  and only the sounds of the original are left.
+- Options for speed and more. The original's own choices come first.
+- The games of version 1.0.1 are still here. Choose them in Options, under
+  Kind of game.
+
 ## 1.0.1, 24 December 2026
 
 - The main menu no longer offers a saved game that nobody has played. A game

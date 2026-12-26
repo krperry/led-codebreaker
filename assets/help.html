@@ -24,9 +24,11 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#keys">Keys</a></li>
-<li><a href="#rules">Rules</a></li>
-<li><a href="#kinds-of-codes">Kinds of codes</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
+<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
+<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
+<li><a href="#the-new-kinds-of-codes">The new kinds of codes</a></li>
 <li><a href="#two-players">Two players</a></li>
 <li><a href="#go-on-another-day">Go on another day</a></li>
 <li><a href="#settings">Settings</a></li>
@@ -34,21 +36,48 @@ li { margin: .4rem 0; }
 <li><a href="#by-ear">Playing LED Codebreaker by ear</a></li>
 </ul>
 </nav>
-<p>A game of codes and logic in the style of the LED handhelds of the late 1970s. The computer hides a code of digits. You type a guess, and hear and see how many digits are exact and how many are in the wrong place. Find the code before your attempts run out.</p>
-<p>You can play it entirely by ear. Sighted players get every guess and clue in lights. Both play the same game by the same rules, and nothing hurries you unless you choose a timer. Two people can also make codes for each other.</p>
+<p>Mattel's Mind Boggler of 1978, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a display made of lights. Both play the same game by the same rules.</p>
+<p>The computer hides a code of 3, 4 or 5 digits. Find it with as few guesses as you can.</p>
+<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-codebreaker/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
-<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
 <h2 id="how-to-play">How to play</h2>
+<p>Press Enter for a new code. Then type a guess, and press Enter or the equals key.</p>
+<p>You are told two counts. Hits are digits that are in the code, but in another place. Sinks are digits in the right place. When all of them are sinks, you have found the code.</p>
+<p>You also hear the counts: a bell for each sink, a click, and a low beat for each hit. A falling tone means that no digit is in the code.</p>
+<p>There is no limit, and you cannot lose. The fewer guesses you need, the better.</p>
+<p>The handheld came with a note pad. Here the game keeps your notes. Up and Down Arrow go through your guesses, and A reads them all.</p>
+<p>For two players: before you press Enter, type a code of your own and press P. The game does not say your digits. Then the other player looks for it.</p>
+<p>Backspace takes back a digit, Delete takes back all of them, and R reveals the code. S tells the guesses and what you have typed.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">0 to 9</th><td>Type a digit</td></tr>
+<tr><th scope="row">Enter</th><td>A new code. Then compare your guess with it. The equals key does the same.</td></tr>
+<tr><th scope="row">Backspace</th><td>Take back a digit, or repeat the last message</td></tr>
+<tr><th scope="row">Delete</th><td>Take back all digits</td></tr>
+<tr><th scope="row">Up and Down Arrow</th><td>Go through your guesses</td></tr>
+<tr><th scope="row">A</th><td>All guesses</td></tr>
+<tr><th scope="row">S</th><td>The number of guesses and what you have typed</td></tr>
+<tr><th scope="row">P</th><td>Before the start: what you typed is the code for another player</td></tr>
+<tr><th scope="row">R</th><td>Reveal the code</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<h2 id="options">Options</h2>
+<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
+<li><strong>Digits of the original:</strong> 3, 4 or 5</li></ul>
+<p>Your fewest guesses are kept for each length.</p>
+<p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and the game is silent, as the handheld was.</p>
+<p>RESEARCH.md says how the original was studied and what is not known.</p>
+<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
+<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
 <ol><li>Choose Beginner code: four digits from 0 to 7, all different.</li>
 <li>Type four digits and press Enter.</li>
 <li>You are told two counts. <strong>Exact</strong> digits are right and in their place. <strong>Misplaced</strong> digits are in the code, but in another place.</li>
 <li>Use the clues to choose the next guess. You have ten attempts.</li></ol>
 <p>An example: the code is 0 1 2 3 and you guess 0 2 4 5. The 0 is exact. The 2 is misplaced. The clue is "1 exact, 1 misplaced". You are not told which digits are meant.</p>
-<h2 id="keys">Keys</h2>
+<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">0 to 7</th><td>Type a digit. The number pad works too.</td></tr>
 <tr><th scope="row">Enter</th><td>Hand in the guess. Before and after a code: go on.</td></tr>
 <tr><th scope="row">Backspace</th><td>Take back the last digit. If nothing is typed: the last message again.</td></tr>
@@ -63,13 +92,13 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules">Rules</h2>
+<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
 <ul><li>Each digit of the code answers for one digit of your guess only. If the code has one 3 and you guess two, only one of them counts. An exact digit counts before a misplaced one.</li>
 <li>A guess must have the right number of digits. If the code has no digit twice, a guess may not either. You cannot make the same guess twice. If you try, the game says why, and it costs no attempt.</li>
 <li>The code is told only when it is solved, when the attempts or the time run out, or when you give up. To give up, press Escape and choose Give up and hear the code.</li>
 <li><strong>Points:</strong> 10 for the attempt that solves the code, and 10 more for each attempt that is left. So a beginner code found with the third guess gives 80.</li>
 <li><strong>Hints:</strong> each tells one digit that is not in the code. When there are no more of those, it tells digits that are in it, but never the last one and never a place. Each hint takes 15 points away. A solved code is always worth at least 5.</li></ul>
-<h2 id="kinds-of-codes">Kinds of codes</h2>
+<h2 id="the-new-kinds-of-codes">The new kinds of codes</h2>
 <ul><li><strong>Beginner code:</strong> four different digits, ten attempts, no timer.</li>
 <li><strong>Expert code:</strong> five digits, and any of them may be there more than once.</li>
 <li><strong>Timed challenge:</strong> like the beginner code, in five minutes.</li>
@@ -101,8 +130,15 @@ li { margin: .4rem 0; }
 <p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
 <h2 id="by-ear">Playing LED Codebreaker by ear</h2>
 <p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
-<h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In the main menu, open Practice, then Read the clues. The code is open. You say what the clue would be, and the game explains it.</li>
+<h3 id="the-original-game-by-ear">The original game by ear</h3>
+<ol><li>Choose Play, and press Enter for a new code of three digits.</li>
+<li>Type 0 1 2 and press Enter. A bell is a sink: a digit in the right place. After the click, each low beat is a hit: a digit that belongs in another place.</li>
+<li>Then the counts are spoken. Up Arrow reads them again at any time.</li>
+<li>Try 3 4 5, and so on, until you know which digits are in the code. Remember that one may be there twice.</li>
+<li>Then move the digits until all three are sinks.</li></ol>
+<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
+<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
+<ol><li>In Options, open Practice for the new kinds of game, then Read the clues. The code is open. You say what the clue would be, and the game explains it.</li>
 <li>Then choose Guided code: three digits from 0 to 5. After each guess you hear how many codes are still possible.</li>
 <li>Type your next guess, but before Enter press F. It tells whether that guess can be right, and if not, which clue speaks against it.</li>
 <li>Then play a Beginner code.</li></ol>
@@ -152,7 +188,7 @@ li { margin: .4rem 0; }
 <li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
 <li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
 <h3 id="what-has-not-been-tested">What has not been tested</h3>
-<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-codebreaker/issues">the project's issues page</a>.</p>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.1.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-codebreaker/issues">the project's issues page</a>.</p>
 </main>
 </body>
 </html>

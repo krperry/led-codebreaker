@@ -99,6 +99,13 @@ def time_up() -> np.ndarray:
                   else silence(0.05) for i in range(7)))
 
 
+# ---- the original game ---------------------------------------------------
+def reveal() -> np.ndarray:
+    """The code is no longer secret. The handheld itself was silent."""
+    return join(soft(523, 0.12, 0.6), soft(415, 0.12, 0.6),
+                soft(330, 0.22, 0.6))
+
+
 # ---- the opening announcement --------------------------------------------
 def intro_start() -> np.ndarray:
     """Four digits, and a clue."""

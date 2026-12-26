@@ -4,10 +4,25 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Read the clues. The code is open. You
-   say what the clue would be, and the game explains it.
+1. Choose Play, and press Enter for a new code of three digits.
+2. Type 0 1 2 and press Enter. A bell is a sink: a digit in the right place.
+   After the click, each low beat is a hit: a digit that belongs in another
+   place.
+3. Then the counts are spoken. Up Arrow reads them again at any time.
+4. Try 3 4 5, and so on, until you know which digits are in the code. Remember
+   that one may be there twice.
+5. Then move the digits until all three are sinks.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, open Practice for the new kinds of game, then Read the clues.
+   The code is open. You say what the clue would be, and the game explains it.
 2. Then choose Guided code: three digits from 0 to 5. After each guess you
    hear how many codes are still possible.
 3. Type your next guess, but before Enter press F. It tells whether that guess
@@ -105,7 +120,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-codebreaker/issues).

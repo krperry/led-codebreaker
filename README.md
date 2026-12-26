@@ -1,13 +1,14 @@
 # LED Codebreaker
 
-A game of codes and logic in the style of the LED handhelds of the late 1970s.
-The computer hides a code of digits. You type a guess, and hear and see how
-many digits are exact and how many are in the wrong place. Find the code
-before your attempts run out.
+Mattel's Mind Boggler of 1978, made again for blind and sighted players. You
+can play it entirely by ear. Sighted players get a display made of lights.
+Both play the same game by the same rules.
 
-You can play it entirely by ear. Sighted players get every guess and clue in
-lights. Both play the same game by the same rules, and nothing hurries you
-unless you choose a timer. Two people can also make codes for each other.
+The computer hides a code of 3, 4 or 5 digits. Find it with as few guesses as
+you can.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -24,10 +25,65 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+Press Enter for a new code. Then type a guess, and press Enter or the equals
+key.
+
+You are told two counts. Hits are digits that are in the code, but in another
+place. Sinks are digits in the right place. When all of them are sinks, you
+have found the code.
+
+You also hear the counts: a bell for each sink, a click, and a low beat for
+each hit. A falling tone means that no digit is in the code.
+
+There is no limit, and you cannot lose. The fewer guesses you need, the
+better.
+
+The handheld came with a note pad. Here the game keeps your notes. Up and Down
+Arrow go through your guesses, and A reads them all.
+
+For two players: before you press Enter, type a code of your own and press P.
+The game does not say your digits. Then the other player looks for it.
+
+Backspace takes back a digit, Delete takes back all of them, and R reveals the
+code. S tells the guesses and what you have typed.
+
+| Key | What it does |
+|---|---|
+| 0 to 9 | Type a digit |
+| Enter | A new code. Then compare your guess with it. The equals key does the same. |
+| Backspace | Take back a digit, or repeat the last message |
+| Delete | Take back all digits |
+| Up and Down Arrow | Go through your guesses |
+| A | All guesses |
+| S | The number of guesses and what you have typed |
+| P | Before the start: what you typed is the code for another player |
+| R | Reveal the code |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Digits of the original:** 3, 4 or 5
+
+Your fewest guesses are kept for each length.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and the game is silent, as the
+handheld was.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Choose Beginner code: four digits from 0 to 7, all different.
 2. Type four digits and press Enter.
@@ -39,7 +95,7 @@ An example: the code is 0 1 2 3 and you guess 0 2 4 5. The 0 is exact. The 2
 is misplaced. The clue is "1 exact, 1 misplaced". You are not told which
 digits are meant.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -59,7 +115,7 @@ digits are meant.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new kinds
 
 - Each digit of the code answers for one digit of your guess only. If the code
   has one 3 and you guess two, only one of them counts. An exact digit counts
@@ -78,7 +134,7 @@ The question keys never change the game.
   never a place. Each hint takes 15 points away. A solved code is always worth
   at least 5.
 
-## Kinds of codes
+## The new kinds of codes
 
 - **Beginner code:** four different digits, ten attempts, no timer.
 - **Expert code:** five digits, and any of them may be there more than once.
@@ -185,7 +241,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -210,6 +269,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

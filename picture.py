@@ -1,8 +1,9 @@
 """Draws the board of codes and clues, made of lights."""
 import pygame
 
+import classic
 from game import NEXT, OVER, PLAY, READY, SECRET, Examples
-from panel import BLACK, YELLOW, Panel
+from panel import BLACK, WHITE, YELLOW, Panel
 
 GREEN, CYAN = (110, 240, 130), (90, 220, 255)
 
@@ -107,6 +108,38 @@ class Board(Panel):
             self.text(surface, "EXACT, THEN WRONG PLACE:", (430, 560), 26)
             self.code(surface, game.typed, (740, 560), 28, 2)
         self.key(surface, (600, 655))
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game, look=-1) -> None:
+        """The number, hits, sinks and the code, and a note pad."""
+        length, tries = game.rules.length, game.tries
+        shown = tries[look] if tries and look >= 0 else (
+            tries[-1] if tries else None)
+        hidden = game.state == classic.READY
+        text = ("*" * len(game.typed) if hidden else game.typed) or (
+            shown.guess if shown else "")
+        self.text(surface, "YOUR NUMBER", (330, 165), 20)
+        self.code(surface, text, (330, 235), 34, length)
+        for x, name, value in (
+                (600, "HITS", shown.hits if shown else None),
+                (720, "SINKS", shown.sinks if shown else None)):
+            self.text(surface, name, (x, 165), 20)
+            empty = value is None or game.typed
+            self.code(surface, "" if empty else str(value), (x, 235), 34, 1)
+        self.text(surface, "CODE", (950, 165), 20)
+        over = game.state == classic.OVER
+        self.code(surface, game.code if over else "" if hidden else
+                  "?" * length, (950, 235), 34, length)
+        self.text(surface, "NOTE PAD", (600, 340), 20)
+        first = max(0, len(tries) - 14)
+        if look >= 0:
+            first = min(first, look)
+        for number, old in enumerate(tries[first:first + 14], first):
+            place = number - first
+            x, y = 330 + place // 7 * 540, 384 + place % 7 * 42
+            self.text(surface, f"{number + 1}.   {' '.join(old.guess)}   "
+                      f"hits {old.hits}   sinks {old.sinks}", (x, y), 24,
+                      YELLOW if number == look else WHITE)
 
 
 def draw_icon(big: pygame.Surface) -> None:

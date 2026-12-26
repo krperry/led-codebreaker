@@ -1,31 +1,31 @@
-# LED Codebreaker 1.0: listen for the hidden code
+# LED Codebreaker 1.1: the Mind Boggler of 1978, by ear
 
-LED Codebreaker is a new game in the style of the little LED handhelds of the
-late 1970s. It is a free Windows game.
+Remember Mattel's Mind Boggler? You can now play it by ear. LED Codebreaker is
+a free Windows game.
 
-The computer hides a code of digits, and you find it by logic. Type a guess. A
-bell rings for each digit in its place, and a low beat for each one that
-belongs somewhere else. Three bells and a beat? You are close.
+The computer hides a number. Type a guess, and you hear how many digits are
+right and in place, and how many belong somewhere else. The game keeps your
+notes, so you can hear them again.
 
-Nothing hurries you. The game keeps all your guesses and clues, so you can go
-through them with the arrow keys. JAWS, NVDA and other screen readers speak
-everything, and the lights show the same.
+The rules come from the original manual. RESEARCH says what is known and what
+is a guess.
 
 It has:
 
-- Codes for beginners and experts, and a timed challenge
-- A daily code that is the same for everyone
-- A match where two people make codes for each other
-- Hints, high scores, and a game that you can leave and finish later
-- Practice that teaches the logic step by step
+- Codes of 3, 4 and 5 digits, as in the original
+- A code of your own for a friend
+- Newer codes as a choice, with points, hints, a timer and a daily code
+- Speech through JAWS, NVDA and other screen readers
+- One setting that turns the added sounds and speech off
+- A picture made of lights for sighted players
 
-It is written in Python and is open source under the MIT License. This is the
-first version. It has been tested by programs, but not yet by blind players,
-so your reports are very welcome.
+It is written in Python and is open source under the MIT License. It has been
+tested by programs, but not yet by blind players, so your reports are very
+welcome.
 
 Get the installer from the [latest
 release](https://github.com/krperry/led-codebreaker/releases/latest). Read the
 instructions and report problems at
 [github.com/krperry/led-codebreaker](https://github.com/krperry/led-codebreaker).
 
-This is a new game and is not connected with Mattel or any other maker.
+This is a fan-made game and is not connected with Mattel.
