@@ -163,6 +163,18 @@ The question keys never change the game.
 The timer waits up to 15 seconds after each clue, or until you type, so
 hearing a clue takes nobody's time. It stops in menus.
 
+## Options of the extended games
+
+The Custom code and the game for two players use these. The other codes have
+settings of their own.
+
+- **Digits in the code:** 4, 5 or 6. At first 4.
+- **Repeated digits:** off at first
+- **Attempts:** 6, 8, 10, 12 or 15. At first 10.
+- **Timer:** off; 3 minutes; 5 minutes; 10 minutes. At first off.
+- **Hints:** on at first
+- **Practice:** Read the clues; Guided code; Code with help; Practice guide.
+
 ## Two players
 
 Player 1 makes a code and player 2 breaks it. Then they change places. The one
