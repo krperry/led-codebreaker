@@ -107,7 +107,7 @@ class Handheld(Base):
 
     # ---- what happened ---------------------------------------------------
     def on_loaded(self):
-        self.app.play("lock", "start")
+        self.app.play("code", "start")
         self.app.say(f"The code is ready. Type {self.game.rules.length} "
                      "digits, then press Enter.")
 
@@ -156,14 +156,14 @@ class Handheld(Base):
         code = " ".join(g.code)
         if g.solved:
             wait = 0.8 + app.clue_time(g.rules.length, 0)
-            app.play("lock", "solved")
+            app.play("code", "solved")
             text = (f"You found it! The code is {code}. "
                     f"{len(g.tries)} "
                     f"{'guess' if len(g.tries) == 1 else 'guesses'}.")
             text += self.keep(f"original {g.rules.length}", len(g.tries))
         else:
             wait = 0.5
-            app.play("lock", "reveal")
+            app.play("code", "reveal")
             text = f"The code was {code}."
         app.announce(wait, f"{text} Press Enter for the menu.", needed=True)
 
@@ -232,9 +232,9 @@ class Handheld(Base):
             ("A digit is taken away", "keys", "rub", (), 0),
             ("That key does nothing now", "keys", "nothing", (), 0),
             ("There are digits missing", "keys", "refused", (), 0),
-            ("The code is ready", "lock", "start", (), 0),
-            ("You found the code", "lock", "solved", (), 0),
-            ("The code is revealed", "lock", "reveal", (), 0)]
+            ("The code is ready", "code", "start", (), 0),
+            ("You found the code", "code", "solved", (), 0),
+            ("The code is revealed", "code", "reveal", (), 0)]
 
     def board_view(self) -> tuple:
         g = self.game

@@ -64,11 +64,12 @@ def spelled(text):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Codebreaker"
-    VERSION = "1.2.0"                    # keep the same as pyproject.toml
+    VERSION = "1.3.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "clue": "Clue volume",
-        "clock": "Clock volume", "lock": "Lock volume"}
-    ALWAYS = ("arcade",)       # what the original sounds like
+        "clock": "Clock volume", "lock": "Lock volume",
+        "code": "Lock volume"}          # the original, which was silent
+    ALWAYS = ("clock", "lock")   # the game sounds, in the extended games
     VOLUME_LINES = ("Typing volume", "Clue volume", "Clock volume",
                     "Lock volume")
     HANDHELD = handheld.Handheld
