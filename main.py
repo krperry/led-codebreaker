@@ -64,7 +64,7 @@ def spelled(text):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Codebreaker"
-    VERSION = "1.3.0"                    # keep the same as pyproject.toml
+    VERSION = "1.4.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "clue": "Clue volume",
         "clock": "Clock volume", "lock": "Lock volume",
