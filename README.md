@@ -198,6 +198,64 @@ saved game.
 The saved code is written so that you do not read it by accident, but it is
 not protected against somebody who really wants to know.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, left and right | Choose a character to type. A types it. Type a digit. |
+| Directional pad or left stick, up and down | Go through your guesses. |
+| A | Type the character that you chose. If you chose none: Hand in the guess, start, or go on. |
+| Right trigger | Hand in the guess, start, or go on. |
+| B | Take back a digit, or repeat the last message. |
+| X | The number of guesses and what you have typed. |
+| Y | All guesses. |
+| Left bumper | Before the start: what you typed is the code for another player. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Take back all digits; Reveal the code. |
+
+### The extended games
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, left and right | Choose a character to type. A types it. Type a digit. |
+| Directional pad or left stick, up and down | Go through your guesses and their clues. |
+| A | Type the character that you chose. If you chose none: Hand in the guess, start, or go on. |
+| Right trigger | Hand in the guess, start, or go on. |
+| B | Take back the last digit. If nothing is typed: the last message again. |
+| X | Read what you have typed. |
+| Y | All the guesses and clues. |
+| Left bumper | Attempt, what you have typed, hints and time. |
+| Right bumper | A hint, which costs points. |
+| Left trigger | The rules of this code. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The first guess; The last guess; In the guided code and the code with help: can this guess be right? |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in
@@ -275,6 +333,8 @@ line](https://cli.github.com/).
 - `LICENSE`: the MIT license
 - `engine.py`: the steady clock under the rules
 - `gamemenu.py`: the main menu, with the games and their options
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic
