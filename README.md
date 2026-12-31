@@ -57,6 +57,7 @@ code. S tells the guesses and what you have typed.
 | 0 to 9 | Type a digit |
 | Enter | A new code. Then compare your guess with it. The equals key does the same. |
 | Backspace | Take back a digit, or repeat the last message |
+| Grave (`), the key above Tab | The last message again |
 | Delete | Take back all digits |
 | Up and Down Arrow | Go through your guesses |
 | A | All guesses |
@@ -115,6 +116,7 @@ digits are meant.
 | 0 to 7 | Type a digit. The number pad works too. |
 | Enter | Hand in the guess. Before and after a code: go on. |
 | Backspace | Take back the last digit. If nothing is typed: the last message again. |
+| Grave (`), the key above Tab | The last message again |
 | Space bar | Read what you have typed |
 | Up and Down Arrow | Go through your guesses and their clues |
 | Home and End | The first and the last guess |

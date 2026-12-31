@@ -34,7 +34,8 @@ HELP = [
     "go to the first and the last. A reads them all.",
     "S tells the attempts and what you have typed. C tells the digits and "
     "rules of this code. Backspace takes back a digit, or repeats the last "
-    "message if nothing is typed.",
+    "message if nothing is typed. Grave, the key above Tab, always repeats "
+    "it.",
     f"H gives a hint: a digit that is not in the code, or one that is. Each "
     f"hint takes {HINT_COST} points from the score.",
     "You get 10 points for the attempt that solves the code, and 10 more for "
@@ -64,7 +65,7 @@ def spelled(text):
 
 class App(OriginalFirst, Shell):
     NAME = "LED Codebreaker"
-    VERSION = "1.5.0"                    # keep the same as pyproject.toml
+    VERSION = "1.6.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "clue": "Clue volume",
         "clock": "Clock volume", "lock": "Lock volume",
